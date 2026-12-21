@@ -27,6 +27,7 @@ export function computeCutSets(model:VisuallyJsModel):Array<Array<FTANode>> {
     }
 
     const memo = new Map<string, string[][]>();
+    const visiting = new Set<string>();
 
     const getChildId = (child: any): string => typeof child === 'string' ? child : child.id;
 
@@ -52,6 +53,9 @@ export function computeCutSets(model:VisuallyJsModel):Array<Array<FTANode>> {
         if (memo.has(nodeId)) {
             return memo.get(nodeId) as string[][];
         }
+        if (visiting.has(nodeId)) {
+            return [];
+        }
 
         const node = nodesMap.get(nodeId);
         if (!node) return [];
@@ -63,6 +67,7 @@ export function computeCutSets(model:VisuallyJsModel):Array<Array<FTANode>> {
         const children = node.getTargetEdges().map(edge => edge.source);
         if (children.length === 0) return [];
 
+        visiting.add(nodeId);
         let result: string[][] = [];
 
         switch(node.type) {
@@ -91,6 +96,7 @@ export function computeCutSets(model:VisuallyJsModel):Array<Array<FTANode>> {
             }
         }
 
+        visiting.delete(nodeId);
         memo.set(nodeId, result);
         return result;
     };

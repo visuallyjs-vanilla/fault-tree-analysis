@@ -1,10 +1,9 @@
-# Fault Tree Analysis - VisuallyJs React
+# Fault tree analysis in vanilla TypeScript
 
-Fault Tree Analysis (FTA) is a top-down, deductive failure analysis in which an undesired state of a system is analyzed using Boolean logic to combine a series of lower-level events. It is widely used in safety engineering and reliability engineering to understand how systems can fail, to identify the best ways to reduce risk, and to determine event rates of a safety accident or a particular system level failure.
+Inspect combinations of events that lead to a system failure.
 
-https://visuallyjs.com/demonstrations/fault-tree-analysis
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run typecheck` to check the TypeScript. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Select a cut set to inspect the contributing events. Edit the tree and compare the updated list.
 
-![Fault Tree Analysis screenshot](https://static.visuallyjs.com/img/app-card/fault-tree-analysis-2400.png)
-
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.

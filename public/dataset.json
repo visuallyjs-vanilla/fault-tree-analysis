@@ -1,17 +1,25 @@
 {
   "nodes": [
-    { "id": "1", "label": "System Failure", "x": 300, "y": -200, "type": "top-event", "category": "fta" },
-    { "id": "2", "label": "AND", "x": 270, "y": 180, "type": "and-gate", "category": "fta" },
-    { "id": "3", "label": "A Fails", "x": 160, "y": 350, "type": "basic-event", "category": "fta", "probability": 0.05 },
-    { "id": "4", "label": "B Fails", "x": 350, "y": 350, "type": "basic-event", "category": "fta", "probability": 0.02 },
-    { "id": "5", "label": "C Fails", "x": 450, "y": 180, "type": "basic-event", "category": "fta", "probability": 0.02 },
-    { "id": "6", "label": "OR", "x": 320, "y": 0, "type": "or-gate", "category": "fta" }
+    { "id": "top", "label": "Data Center Outage", "x": 360, "y": -180, "type": "top-event", "category": "fta" },
+    { "id": "root_or", "label": "OR", "x": 380, "y": -30, "type": "or-gate", "category": "fta" },
+    { "id": "power_and", "label": "AND", "x": 80, "y": 130, "type": "and-gate", "category": "fta" },
+    { "id": "cooling_vote", "label": "2 of 3", "x": 400, "y": 130, "type": "voting-gate", "category": "fta", "k": 2 },
+    { "id": "core_switch", "label": "Core Switch", "x": 640, "y": 130, "type": "undeveloped-event", "category": "fta", "probability": 0.005 },
+    { "id": "grid_power", "label": "Grid Power", "x": 20, "y": 300, "type": "external-event", "category": "fta", "probability": 0.04 },
+    { "id": "backup_gen", "label": "Backup Gen", "x": 140, "y": 300, "type": "basic-event", "category": "fta", "probability": 0.08 },
+    { "id": "chiller_1", "label": "Chiller 1", "x": 280, "y": 300, "type": "basic-event", "category": "fta", "probability": 0.06 },
+    { "id": "chiller_2", "label": "Chiller 2", "x": 400, "y": 300, "type": "basic-event", "category": "fta", "probability": 0.05 },
+    { "id": "chiller_3", "label": "Chiller 3", "x": 520, "y": 300, "type": "basic-event", "category": "fta", "probability": 0.04 }
   ],
   "edges": [
-    { "source": "6", "target": "1" },
-    { "source": "2", "target": "6" },
-    { "source": "3", "target": "2" },
-    { "source": "4", "target": "2" },
-    { "source": "5", "target": "6" }
+    { "source": "root_or", "target": "top" },
+    { "source": "power_and", "target": "root_or" },
+    { "source": "cooling_vote", "target": "root_or" },
+    { "source": "core_switch", "target": "root_or" },
+    { "source": "grid_power", "target": "power_and" },
+    { "source": "backup_gen", "target": "power_and" },
+    { "source": "chiller_1", "target": "cooling_vote" },
+    { "source": "chiller_2", "target": "cooling_vote" },
+    { "source": "chiller_3", "target": "cooling_vote" }
   ]
 }

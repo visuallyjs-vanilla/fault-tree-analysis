@@ -5,15 +5,8 @@
 .vjs-fta-container {
     display: flex;
     flex-direction: row;
-    height: 700px;
+    height: 100vh;
     overflow: hidden;
-}
-
-.vjs-miniview {
-    position:relative;
-    margin:auto 0.5rem 2.5rem 0.5rem;
-    width:90%;
-    min-height:200px;
 }
 
 .vjs-controls {
@@ -98,10 +91,66 @@
     stroke:var(--vjs-fta-highlight);
 }
 
+.vjs-fta-top-prob-summary {
+    margin: 0.5rem 0.5rem 0.25rem 0.5rem;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.vjs-fta-top-prob-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vjs-fta-top-prob-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.vjs-fta-top-prob-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+.vjs-fta-top-prob-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.vjs-fta-clear-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+}
+
+.vjs-fta-clear-btn:hover {
+    text-decoration: underline;
+}
+
 .vjs-fta-cut-sets-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     margin-top: 0.5rem;
 }
 
@@ -113,21 +162,34 @@
     border-radius: 6px;
     padding: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    margin: 0.25rem 0.5rem 0 0.5rem;
+    margin: 0 0.5rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.vjs-fta-cut-set:hover {
+    border-color: #93c5fd;
+}
+
+.vjs-fta-cut-set-active {
+    border-color: #4A90E2;
+    background: #eff6ff;
 }
 
 .vjs-fta-cut-set-index {
     font-size: 0.75rem;
     font-weight: bold;
     color: #888;
-    margin-right: 12px;
-    min-width: 25px;
+    margin-right: 10px;
+    min-width: 22px;
 }
 
 .vjs-fta-cut-set-events {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    flex: 1;
+    min-width: 0;
 }
 
 .vjs-fta-cut-set-event {
@@ -136,15 +198,27 @@
     border: 1px solid #cce0ff;
     border-radius: 4px;
     padding: 2px 8px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 500;
 }
 
+.vjs-fta-cut-set-prob {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #475569;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
 .vjs-fta-cut-sets-note {
-    margin-top: 15px;
+    margin: 12px 0.5rem 8px 0.5rem;
     font-size: 0.75rem;
     color: #666;
     line-height: 1.4;
+}
+
+.vjs-fta-risk-contribution {
+    padding: 8px 10px;
 }
 
 /* Inspector Styles */
