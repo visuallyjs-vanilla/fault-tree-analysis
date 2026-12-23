@@ -8,6 +8,8 @@ ready: true
 
 Build interactive fault tree diagrams with configurable logic gates, editable event probabilities, automatic minimal cut set calculation and a live risk dashboard with ranked charts and interactive highlighting of contributing events.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 The surface model holds events and gates. [cut-sets.ts](src/cut-sets.ts) derives combinations of events that can cause the top failure. The sidebar can recompute the analysis directly from the edited graph.
